@@ -37,7 +37,7 @@ public class UserService {
         if (companyId == null) {
             throw new IllegalStateException("TenantContext companyId is null (TenantFilter not applied?)");
         }
-        return repo.findAllByCompanyIdAndDeletedAtIsNullOederByNameAsc(companyId);
+        return repo.findAllByCompanyIdAndDeletedAtIsNullOrderByNameAsc(companyId);
     }
 
 }
