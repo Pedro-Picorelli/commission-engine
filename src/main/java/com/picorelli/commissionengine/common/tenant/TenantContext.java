@@ -12,7 +12,11 @@ public final class TenantContext {
     }
 
     public static UUID getCompanyId() {
-        return COMPANY_ID.get();
+        UUID companyId = COMPANY_ID.get();
+        if (companyId == null) {
+            throw new IllegalStateException("TenantContext companyId is null (TenantFilter not applied?)");
+        }
+        return companyId;
     }
 
     public static void clear() {
