@@ -16,9 +16,9 @@ import java.util.UUID;
 @Service
 public class CommissionCycleService {
 
-    private final CommisionCycleRepository repo;
+    private final CommissionCycleRepository repo;
 
-    public CommissionCycleService(CommisionCycleRepository repo) {
+    public CommissionCycleService(CommissionCycleRepository repo) {
         this.repo = repo;
     }
 

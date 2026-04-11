@@ -22,7 +22,7 @@ create table if not exists public.commission_cycles (
     constraint chk_commission_cycles_status
         check (status in ('OPEN', 'CLOSED'))
 
-)
+);
 create unique index if not exists uq_commission_cycles_company_year_month
     on public.commission_cycles(company_id, year, month)
     where deleted_at is null;

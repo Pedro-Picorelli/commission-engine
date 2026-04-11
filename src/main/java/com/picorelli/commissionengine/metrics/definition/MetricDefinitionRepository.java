@@ -15,7 +15,7 @@ public interface MetricDefinitionRepository extends JpaRepository<MetricDefiniti
 
     Optional<MetricDefinitionEntity> findByCompanyIdAndCodeIgnoreCaseAndDeletedAtIsNull(UUID companyId, String code);
 
-    boolean existByCompanyIdAndCodeIgnoreCaseAndDeletedAtIsNull(UUID companyId, String code);
+    boolean existsByCompanyIdAndCodeIgnoreCaseAndDeletedAtIsNull(UUID companyId, String code);
 
-    boolean existByCompanyIdAndCodeIgnoreCaseAndIdAndDeletedAtIsNull(UUID companyId, String code, UUID id);
+    boolean existsByCompanyIdAndCodeIgnoreCaseAndIdAndDeletedAtIsNull(UUID companyId, String code, UUID id);
 }

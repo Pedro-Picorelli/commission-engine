@@ -13,12 +13,12 @@ create table if not exists public.metrics_definitions (
     deleted_at timestamp null,
 
     constraint fk_metrics_definitions_company
-        foreign key (company_id) references public.companies(id),
+        foreign key (company_id) references public.companies(id)
 );
 
 create unique index if not exists uq_metrics_definitions_company_code
     on public.metrics_definitions(company_id, upper(code))
-    where deleted_at is nul;
+    where deleted_at is nulL;
 
 create index if not exists idx_metrics_definitions_company_id
     on public.metrics_definitions(company_id);

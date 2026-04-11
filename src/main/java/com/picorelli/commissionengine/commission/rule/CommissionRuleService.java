@@ -160,7 +160,7 @@ public class CommissionRuleService {
                 throw new ForbiddenException(("userId is required when appliesToType is USER"));
             }
 
-            userRepo.findByCompanyIdAndId(companyId, userId)
+            userRepo.findByCompanyIdAndIdAndDeletedAtIsNull(companyId, userId)
                     .orElseThrow(() -> new NotFoundException("User not found"));
             return;
         }

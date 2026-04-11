@@ -21,7 +21,7 @@ create table if not exists public.commission_rules (
     max_value numeric null,
     bonus_percentage numeric null,
 
-    valid_fom date null,
+    valid_from date null,
     valid_to date null,
 
     priority integer not null default 0,
@@ -41,8 +41,8 @@ create table if not exists public.commission_rules (
 
     constraint fk_commission_rules_position
             foreign key (position_id)
-            references public.positions(id),
-)
+            references public.positions(id)
+);
 
 create index if not exists idx_commission_rules_company_id
     on public.commission_rules(company_id);

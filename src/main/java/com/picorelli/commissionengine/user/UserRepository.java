@@ -10,11 +10,9 @@ public interface UserRepository extends JpaRepository<UserEntity, UUID> {
 
     Optional<UserEntity> findByCompanyIdAndAuthUserId(UUID companyId, UUID authUserId);
 
-    Optional<UserEntity> findByCompanyIdAndId(UUID companyId, UUID id);
-
-    //List<UserEntity> findAllByCompanyId(UUID companyId);
+    Optional<UserEntity> findByCompanyIdAndIdAndDeletedAtIsNull(UUID companyId, UUID id);
 
     boolean existsByCompanyIdAndEmail(UUID companyId, String email);
-    //findAllByCompanyIdAndDeletedAtIsNullOrderByNameAsc
+
     List<UserEntity> findAllByCompanyIdAndDeletedAtIsNullOrderByNameAsc(UUID companyId);
 }

@@ -3,7 +3,7 @@ package com.picorelli.commissionengine.metrics.value;
 import com.picorelli.commissionengine.common.errors.ForbiddenException;
 import com.picorelli.commissionengine.common.errors.NotFoundException;
 import com.picorelli.commissionengine.common.tenant.TenantContext;
-import com.picorelli.commissionengine.cycle.CommisionCycleRepository;
+import com.picorelli.commissionengine.cycle.CommissionCycleRepository;
 import com.picorelli.commissionengine.cycle.entity.CommissionCycleEntity;
 import com.picorelli.commissionengine.metrics.definition.MetricDefinitionRepository;
 import com.picorelli.commissionengine.metrics.definition.entity.MetricDefinitionEntity;
@@ -24,13 +24,13 @@ public class UserMetricService {
 
     private final UserMetricRepository repo;
     private final UserRepository userRepo;
-    private final CommisionCycleRepository commissionCycleRepo;
+    private final CommissionCycleRepository commissionCycleRepo;
     private final MetricDefinitionRepository metricDefinitionRepo;
 
     public UserMetricService(
             UserMetricRepository repo,
             UserRepository userRepo,
-            CommisionCycleRepository commissionCycleRepo,
+            CommissionCycleRepository commissionCycleRepo,
             MetricDefinitionRepository metricDefinitionRepo
     ) {
         this.repo = repo;
@@ -69,7 +69,7 @@ public class UserMetricService {
 
         validateMetricValue(metricDefinition.getType(), request.numericValue(), request.booleanValue());
 
-        if (repo.existByCompanyIdAndCycleIdAndUserIdAndMetricCodeIgnoreCaseAndDeletedIsNull(
+        if (repo.existsByCompanyIdAndCycleIdAndUserIdAndMetricCodeIgnoreCaseAndDeletedAtIsNull(
                 companyId,
                 request.cycleId(),
                 request.userId(),
@@ -102,7 +102,7 @@ public class UserMetricService {
 
         validateMetricValue(metricDefinition.getType(), request.numericValue(), request.booleanValue());
 
-        if (repo.existByCompanyIdAndCycleIdAndUserIdAndMetricCodeIgnoreCaseAndIdNotAndDeletedAtIsNull(
+        if (repo.existsByCompanyIdAndCycleIdAndUserIdAndMetricCodeIgnoreCaseAndIdNotAndDeletedAtIsNull(
                 companyId,
                 entity.getCycleId(),
                 entity.getUserId(),
@@ -131,7 +131,7 @@ public class UserMetricService {
     }
 
     private void validateUser(UUID companyId, UUID userId) {
-        UserEntity user = userRepo.findByCompanyIdAndId(companyId, userId)
+        UserEntity user = userRepo.findByCompanyIdAndIdAndDeletedAtIsNull(companyId, userId)
                 .orElseThrow(() -> new NotFoundException("User not found"));
     }
 

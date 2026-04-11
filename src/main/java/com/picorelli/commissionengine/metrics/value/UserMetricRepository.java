@@ -23,14 +23,14 @@ public interface UserMetricRepository extends JpaRepository<UserMetricEntity, UU
 
     Optional<UserMetricEntity> findByCompanyIdAndMetricCodeIgnoreCaseAndDeletedAtIsNull(UUID companyId, String metricCode);
 
-    boolean existByCompanyIdAndCycleIdAndUserIdAndMetricCodeIgnoreCaseAndDeletedIsNull(
+    boolean existsByCompanyIdAndCycleIdAndUserIdAndMetricCodeIgnoreCaseAndDeletedAtIsNull(
             UUID companyId,
             UUID cycleId,
             UUID userId,
             String metricCode
     );
 
-    boolean existByCompanyIdAndCycleIdAndUserIdAndMetricCodeIgnoreCaseAndIdNotAndDeletedAtIsNull(
+    boolean existsByCompanyIdAndCycleIdAndUserIdAndMetricCodeIgnoreCaseAndIdNotAndDeletedAtIsNull(
             UUID companyId,
             UUID cycleId,
             UUID userId,

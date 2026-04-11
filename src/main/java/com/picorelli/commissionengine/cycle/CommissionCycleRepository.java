@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-public interface CommisionCycleRepository extends JpaRepository<CommissionCycleEntity, UUID> {
+public interface CommissionCycleRepository extends JpaRepository<CommissionCycleEntity, UUID> {
 
     List<CommissionCycleEntity> findAllByCompanyIdAndDeletedAtIsNullOrderByYearDescMonthDesc(UUID companyId);
 

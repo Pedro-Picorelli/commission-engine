@@ -32,7 +32,7 @@ public class MetricDefinitionService {
 
         String normalizeCode = normalizeCode(request.code());
 
-        if(repo.existByCompanyIdAndCodeIgnoreCaseAndDeletedAtIsNull(companyId, normalizeCode)) {
+        if(repo.existsByCompanyIdAndCodeIgnoreCaseAndDeletedAtIsNull(companyId, normalizeCode)) {
             throw new ForbiddenException("A metric with code already exists in this company");
         }
 
@@ -53,7 +53,7 @@ public class MetricDefinitionService {
 
         String normalizeCode = normalizeCode(request.code());
 
-        if(repo.existByCompanyIdAndCodeIgnoreCaseAndIdAndDeletedAtIsNull(companyId, normalizeCode, id)) {
+        if(repo.existsByCompanyIdAndCodeIgnoreCaseAndIdAndDeletedAtIsNull(companyId, normalizeCode, id)) {
             throw new ForbiddenException("A metric with this code already exists in this company");
         }
 

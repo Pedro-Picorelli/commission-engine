@@ -30,7 +30,7 @@ public class UserMetricEntity {
     private BigDecimal numericValue;
 
     @Column(name = "boolean_value")
-    private boolean booleanValue;
+    private Boolean booleanValue;
 
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
@@ -94,7 +94,7 @@ public class UserMetricEntity {
         this.numericValue = numericValue;
     }
 
-    public boolean getBooleanValue() {
+    public Boolean getBooleanValue() {
         return booleanValue;
     }
 

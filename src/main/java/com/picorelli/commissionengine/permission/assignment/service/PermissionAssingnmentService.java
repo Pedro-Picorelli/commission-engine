@@ -42,7 +42,7 @@ public class PermissionAssingnmentService {
             throw new IllegalStateException("TenantContext companyId is null");
         }
 
-        UserEntity user = userRepository.findByCompanyIdAndId(companyId, userId)
+        UserEntity user = userRepository.findByCompanyIdAndIdAndDeletedAtIsNull(companyId, userId)
                 .orElseThrow(() -> new ForbiddenException("User not found in this company"));
 
         List<PermissionGroupEntity> groups = permissionGroupRepository.findByCompanyIdAndIdIn(companyId, permissionGroupIds);
